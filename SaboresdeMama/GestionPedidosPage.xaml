@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:SaboresdeMama.Models"
+             x:Class="SaboresdeMama.GestionPedidosPage"
+             Title="Gestión de Pedidos">
+
+    <ContentPage.BackgroundColor>
+        <Color>#F7F7F7</Color>
+    </ContentPage.BackgroundColor>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="📦 Pedidos Pendientes de Revisión" 
+                   FontSize="24" 
+                   FontAttributes="Bold"
+                   TextColor="#5E35B1" />
+
+            <BoxView HeightRequest="1" BackgroundColor="#CCCCCC" Margin="0,5,0,10"/>
+
+            <CollectionView x:Name="PedidosCollectionView"
+                            SelectionMode="None">
+                <CollectionView.EmptyView>
+                    <Label Text="🎉 No hay pedidos pendientes de revisión." 
+                           HorizontalOptions="Center" 
+                           VerticalOptions="Center" 
+                           FontSize="16"
+                           TextColor="DarkGreen" />
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Pedido">
+                        <Frame Padding="15" Margin="0,5" CornerRadius="10" BackgroundColor="#FFFFFF" BorderColor="#ADD8E6">
+                            <Grid ColumnDefinitions="*, Auto" ColumnSpacing="10">
+
+                                <VerticalStackLayout Grid.Column="0" Spacing="5">
+                                    <Label Text="{Binding ClienteNombre}" FontSize="18" FontAttributes="Bold" TextColor="#333333" />
+                                    <Label Text="{Binding DescripcionProducto}" MaxLines="2" LineBreakMode="TailTruncation" FontSize="14" TextColor="Gray" />
+                                    <Label Text="{Binding FechaCreacion, StringFormat='Recibido: {0:dd/MM/yyyy HH:mm}'}" FontSize="12" TextColor="#5E35B1" />
+                                    <Label Text="{Binding FechaEntrega, StringFormat='Entrega: {0:dd/MM/yyyy}'}" FontSize="12" TextColor="#FFB6C1" />
+                                    <Label Text="{Binding Total, StringFormat='Total: ${0:F2}'}" FontSize="16" FontAttributes="Bold" TextColor="#333333" />
+                                    <Label Text="{Binding Estado}" FontSize="12" FontAttributes="Italic" TextColor="{Binding EstadoColor}" />
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout Grid.Column="1" Spacing="5" VerticalOptions="Center">
+                                    <Button Text="Aceptar Pedido" 
+                                            BackgroundColor="#B3E0DC" 
+                                            TextColor="#333333"
+                                            Clicked="OnCompletarClicked" 
+                                            CommandParameter="{Binding .}" />
+
+                                    <Button Text="Ver Detalles" 
+                                            BackgroundColor="#ADD8E6"
+                                            TextColor="#333333"
+                                            Clicked="OnVerDetallesClicked" 
+                                            CommandParameter="{Binding .}" />
+
+                                    <Button Text="Rechazar" 
+                                            BackgroundColor="#F08080"
+                                            TextColor="White"
+                                            Clicked="OnRechazarClicked" 
+                                            CommandParameter="{Binding .}" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
